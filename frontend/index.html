@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>DecodeLabs — Intern Manager</title>
+  <meta name="description" content="DecodeLabs Intern Manager — A premium SaaS dashboard to manage, track, and organize your intern roster." />
+  <meta name="author" content="DecodeLabs" />
+  <meta name="theme-color" content="#0B1120" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Ambient background orbs ── -->
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════
+       NAVIGATION / HEADER
+  ═══════════════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+
+      <!-- Brand -->
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#logo-grad)"/>
+            <path d="M10 18C10 18 13 24 18 18C23 12 26 18 26 18" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="13" r="2.5" fill="white" opacity="0.9"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="36" y2="36">
+                <stop offset="0%" stop-color="#6366F1"/>
+                <stop offset="100%" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-name">DecodeLabs</h1>
+          <span class="brand-tag">Intern Manager</span>
+        </div>
+      </div>
+
+      <!-- Right side controls -->
+      <div class="header-right">
+        <div class="status-badge" id="connection-badge" aria-live="polite">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Connecting…</span>
+        </div>
+        <button class="icon-btn" id="refresh-btn" aria-label="Refresh intern list" title="Refresh">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+        </button>
+        <div class="avatar-chip" aria-label="User account" title="Account">
+          <span>DL</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       MAIN LAYOUT
+  ═══════════════════════════════════════════ -->
+  <main class="main-layout" id="main">
+
+    <!-- ── Statistics Row ─────────────────── -->
+    <section class="stats-row" aria-label="Statistics overview">
+
+      <div class="stat-card">
+        <div class="stat-card__icon stat-card__icon--indigo">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__value" id="stat-total">—</span>
+          <span class="stat-card__label">Total Interns</span>
+        </div>
+        <div class="stat-card__trend" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2 11L6 7L9 10L14 4" stroke="#22C55E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card__icon stat-card__icon--emerald">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__value" id="stat-active">—</span>
+          <span class="stat-card__label">Active Now</span>
+        </div>
+        <div class="stat-card__pulse" aria-hidden="true"></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card__icon stat-card__icon--cyan">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/></svg>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__value" id="stat-dept">—</span>
+          <span class="stat-card__label">Departments</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card__icon stat-card__icon--violet">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2a2 2 0 00-2 2v14l3.5-2 3.5 2 3.5-2 3.5 2V4a2 2 0 00-2-2H5zm4.707 3.707a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L8.414 9H10a3 3 0 013 3v1a1 1 0 102 0v-1a5 5 0 00-5-5H8.414l1.293-1.293z" clip-rule="evenodd"/></svg>
+        </div>
+        <div class="stat-card__body">
+          <span class="stat-card__value">New</span>
+          <span class="stat-card__label">This Month</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── Content Grid ────────────────────── -->
+    <div class="content-grid">
+
+      <!-- ── SIDEBAR: Add Intern Form ────── -->
+      <aside class="sidebar" aria-label="Add new intern">
+        <div class="glass-card form-card">
+
+          <!-- Form header -->
+          <div class="glass-card__header">
+            <div class="section-icon section-icon--indigo" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"/></svg>
+            </div>
+            <div>
+              <h2 class="section-title">Add Intern</h2>
+              <p class="section-subtitle">Fill in the details below</p>
+            </div>
+          </div>
+
+          <form id="add-intern-form" class="intern-form" novalidate aria-label="Add intern form">
+
+            <!-- Name -->
+            <div class="form-group">
+              <label for="input-name" class="form-label">Full Name <span class="required" aria-hidden="true">*</span></label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+                </span>
+                <input type="text" id="input-name" name="name" class="form-input" placeholder="e.g. Arjun Sharma" required minlength="2" maxlength="100" autocomplete="name" />
+              </div>
+              <span class="field-error" id="err-name" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Role -->
+            <div class="form-group">
+              <label for="input-role" class="form-label">Role <span class="required" aria-hidden="true">*</span></label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5z" clip-rule="evenodd"/><path d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z"/></svg>
+                </span>
+                <input type="text" id="input-role" name="role" class="form-input" placeholder="e.g. Frontend Developer" required maxlength="100" />
+              </div>
+              <span class="field-error" id="err-role" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Department -->
+            <div class="form-group">
+              <label for="input-department" class="form-label">Department</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/></svg>
+                </span>
+                <select id="input-department" name="department" class="form-input form-select">
+                  <option value="Engineering">Engineering</option>
+                  <option value="Design">Design</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="HR">HR</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Operations">Operations</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="input-email" class="form-label">Email <span class="required" aria-hidden="true">*</span></label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                </span>
+                <input type="email" id="input-email" name="email" class="form-input" placeholder="arjun@decodelabs.io" required autocomplete="email" />
+              </div>
+              <span class="field-error" id="err-email" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="input-phone" class="form-label">Phone</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+                </span>
+                <input type="tel" id="input-phone" name="phone" class="form-input" placeholder="+91 98765 43210" autocomplete="tel" />
+              </div>
+              <span class="field-error" id="err-phone" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Start Date -->
+            <div class="form-group">
+              <label for="input-startdate" class="form-label">Start Date</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>
+                </span>
+                <input type="date" id="input-startdate" name="startDate" class="form-input" />
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary btn--full" id="add-btn">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+                <span class="btn-text">Add Intern</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </aside>
+
+      <!-- ── MAIN CONTENT ────────────────── -->
+      <section class="content-area" aria-label="Intern list">
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+            <input type="search" id="search-input" class="search-input" placeholder="Search by name, role, email…" aria-label="Search interns" />
+          </div>
+
+          <div class="toolbar-right">
+            <select id="filter-dept" class="dept-filter" aria-label="Filter by department">
+              <option value="">All Departments</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Design">Design</option>
+              <option value="Marketing">Marketing</option>
+              <option value="HR">HR</option>
+              <option value="Finance">Finance</option>
+              <option value="Operations">Operations</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <div class="view-toggle" role="group" aria-label="View mode">
+              <button class="view-btn active" id="view-grid" aria-label="Grid view" aria-pressed="true" title="Grid view">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              </button>
+              <button class="view-btn" id="view-list" aria-label="List view" aria-pressed="false" title="List view">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading state -->
+        <div class="ui-state" id="loading-state" aria-live="polite" aria-label="Loading">
+          <div class="loader" aria-hidden="true">
+            <div class="loader__ring"></div>
+            <div class="loader__ring loader__ring--inner"></div>
+          </div>
+          <p class="ui-state__title">Loading your roster…</p>
+          <p class="ui-state__text">Fetching intern data from server</p>
+        </div>
+
+        <!-- Error state -->
+        <div class="ui-state hidden" id="error-state" role="alert" aria-live="assertive">
+          <div class="ui-state__icon ui-state__icon--error" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 8v4M12 16h.01"/></svg>
+          </div>
+          <h3 class="ui-state__title">Connection Failed</h3>
+          <p class="ui-state__text" id="error-message">Unable to reach the server.</p>
+          <div class="ui-state__actions">
+            <button class="btn btn--primary" id="retry-btn">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+              Try Again
+            </button>
+            <p class="ui-state__hint">Make sure the backend is running on port 5000</p>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div class="ui-state hidden" id="empty-state" aria-live="polite">
+          <div class="ui-state__icon ui-state__icon--empty" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="36" fill="rgba(99,102,241,0.06)" stroke="rgba(99,102,241,0.2)" stroke-width="1.5"/>
+              <path d="M28 36a10 10 0 1120 0 10 10 0 01-20 0z" fill="rgba(99,102,241,0.25)"/>
+              <path d="M18 58c0-12.15 9.85-22 22-22s22 9.85 22 22" stroke="rgba(99,102,241,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M50 28l8 8M58 28l-8 8" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="ui-state__title">No Interns Yet</h3>
+          <p class="ui-state__text">Your roster is empty. Add your first intern using the form on the left.</p>
+        </div>
+
+        <!-- Interns grid -->
+        <div class="interns-grid hidden" id="interns-grid" role="list" aria-label="Intern cards"></div>
+
+      </section>
+    </div><!-- /.content-grid -->
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       EDIT MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal__header">
+        <div class="modal__title-group">
+          <div class="modal__icon modal__icon--edit" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+          </div>
+          <h2 class="modal__title" id="modal-title">Edit Intern</h2>
+        </div>
+        <button class="modal__close" id="modal-close" aria-label="Close edit modal">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+
+      <form id="edit-intern-form" class="intern-form" novalidate aria-label="Edit intern form">
+        <input type="hidden" id="edit-id" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="edit-name" class="form-label">Full Name <span class="required" aria-hidden="true">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg></span>
+              <input type="text" id="edit-name" name="name" class="form-input" required />
+            </div>
+            <span class="field-error" id="edit-err-name" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-role" class="form-label">Role <span class="required" aria-hidden="true">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5z" clip-rule="evenodd"/><path d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z"/></svg></span>
+              <input type="text" id="edit-role" name="role" class="form-input" required />
+            </div>
+            <span class="field-error" id="edit-err-role" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-department" class="form-label">Department</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/></svg></span>
+              <select id="edit-department" name="department" class="form-input form-select">
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Marketing">Marketing</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+                <option value="Operations">Operations</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-email" class="form-label">Email <span class="required" aria-hidden="true">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg></span>
+              <input type="email" id="edit-email" name="email" class="form-input" required />
+            </div>
+            <span class="field-error" id="edit-err-email" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-phone" class="form-label">Phone</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg></span>
+              <input type="tel" id="edit-phone" name="phone" class="form-input" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-startdate" class="form-label">Start Date</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg></span>
+              <input type="date" id="edit-startdate" name="startDate" class="form-input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="save-btn">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span class="btn-text">Save Changes</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="form-feedback" id="edit-feedback" role="alert" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       DELETE CONFIRM MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <div class="modal__title-group">
+          <div class="modal__icon modal__icon--danger" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          </div>
+          <h2 class="modal__title" id="delete-modal-title">Confirm Delete</h2>
+        </div>
+        <button class="modal__close" id="delete-modal-close" aria-label="Close delete confirmation">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+
+      <div class="modal__body delete-body">
+        <div class="delete-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        </div>
+        <p class="delete-warning-text">
+          Are you sure you want to permanently delete <strong id="delete-intern-name">this intern</strong>?
+          <br/><span class="delete-warning-sub">This action cannot be undone.</span>
+        </p>
+      </div>
+
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="delete-cancel">Cancel</button>
+        <button class="btn btn--danger" id="delete-confirm">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          <span class="btn-text">Delete Intern</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
